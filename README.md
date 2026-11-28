@@ -4,7 +4,7 @@ EigenVision is an educational computer-vision project describing a classical fac
 
 The project connects linear algebra concepts—mean-centering, covariance matrices, eigenvalues and eigenvectors—to image representation and nearest-centroid classification.
 
-> **Repository status (checked November 28, 2026):** The default branch currently exposes `README.md` and a file named `gridpulse_final.zip`. There is no browsable EigenVision source tree in the repository root, and the archive name does not identify it as a face-recognition project. Verify the archive contents locally before relying on it. The material below documents the intended educational workflow; it is not evidence that the implementation is currently available or has been tested from a fresh clone.
+> **Repository status (checked November 28, 2026):** The default branch currently contains only this README. The file previously named `gridpulse_final.zip` was confirmed to be byte-for-byte identical to the archive in the separate GRIDPULSE repository, so the unrelated duplicate has been removed. No EigenVision source code or dataset is currently published here. The material below documents the intended educational workflow; it is not evidence that an implementation is currently available or has been tested from a fresh clone.
 
 ## Learning objectives
 
@@ -83,7 +83,7 @@ EigenVision/
 └── README.md
 ```
 
-The top-level archive is currently named `gridpulse_final.zip`. Check its contents and replace it with the correct EigenVision source archive (or, preferably, commit the source directories directly). Do not assume that the archive contains EigenVision until it has been verified.
+No project archive is currently published in this repository. Upload the actual EigenVision source (preferably as normal Git-tracked files) before claiming the project can be cloned and run.
 
 ## Reproducibility checklist
 
