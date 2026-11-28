@@ -1,62 +1,72 @@
-# EigenVision — PCA-Based Face Recognition
+# EigenVision — PCA-Based Face Recognition (Project Specification)
 
-## Overview
+EigenVision is an educational computer-vision project describing a classical face-recognition workflow based on Principal Component Analysis (PCA), often presented through the *eigenfaces* method.
 
-EigenVision is a computer vision project that demonstrates face recognition using Principal Component Analysis (PCA), a mathematical technique for dimensionality reduction.
+The project connects linear algebra concepts—mean-centering, covariance matrices, eigenvalues and eigenvectors—to image representation and nearest-centroid classification.
 
-The project captures face images through a webcam, preprocesses them into numerical feature vectors, trains a PCA-based recognition model, and identifies known faces in real time. It also visualizes eigenfaces to illustrate how mathematical components represent variations in facial images.
+> **Repository status (checked November 28, 2026):** The default branch currently exposes `README.md` and a file named `gridpulse_final.zip`. There is no browsable EigenVision source tree in the repository root, and the archive name does not identify it as a face-recognition project. Verify the archive contents locally before relying on it. The material below documents the intended educational workflow; it is not evidence that the implementation is currently available or has been tested from a fresh clone.
 
-EigenVision was developed to explore the relationship between linear algebra, statistics, dimensionality reduction, and practical face recognition.
+## Learning objectives
 
-## Project Objectives
+- Represent grayscale face images as numerical vectors.
+- Understand data centering and covariance matrices.
+- Apply PCA to reduce image dimensionality.
+- Visualize eigenfaces.
+- Project face samples into a lower-dimensional feature space.
+- Compare projected feature vectors using Euclidean distance.
+- Explore the effect of a threshold when rejecting unknown faces.
 
-- Apply PCA to facial image data.
-- Understand eigenvalues, eigenvectors, covariance matrices, and principal components.
-- Represent high-dimensional facial images using a smaller set of features.
-- Implement webcam-based face detection and recognition.
-- Visualize eigenfaces and understand their role in facial representation.
-- Demonstrate the practical application of mathematical concepts in computer vision.
+## Intended workflow
 
-## Key Features
+1. **Collect images:** Capture or import consented face images and organize them by subject.
+2. **Preprocess:** Convert images to grayscale, resize to a consistent shape and normalize pixel values.
+3. **Center the data:** Subtract the mean face from each training vector.
+4. **Compute PCA:** Obtain principal components from a covariance/equivalent sample-space matrix.
+5. **Build eigenfaces:** Convert selected principal directions into image-shaped components.
+6. **Project samples:** Represent training and query faces in the PCA feature space.
+7. **Classify:** Compare a query projection with class representatives using a distance metric.
+8. **Reject unknowns:** Apply a threshold calibrated using validation data, not training data alone.
 
-### 1. Face Capture
+## Mathematical outline
 
-Captures facial images using a webcam and saves them in person-specific folders. The capture process detects faces, converts them to grayscale, and resizes them to a consistent image size.
+Let each preprocessed face image be flattened into a vector (x_i \in \mathbb{R}^{d}). Stack the vectors as columns in a data matrix (X).
 
-### 2. Image Preprocessing
+The mean face is:
 
-Prepares facial images for PCA by applying histogram equalization, resizing, pixel normalization, mean removal, and vector normalization.
+\[
+\mu = \frac{1}{n}\sum_{i=1}^{n} x_i
+\]
 
-### 3. PCA Model Training
+Center each sample:
 
-Computes the mean face, centers the training data, calculates a sample-space covariance matrix, and extracts eigenvalues and eigenvectors to construct eigenfaces.
+\[
+A = [x_1-\mu,\ldots,x_n-\mu]
+\]
 
-### 4. Eigenface Visualization
+A common sample-space approach forms:
 
-Displays up to 12 eigenfaces in a grid using Matplotlib. This helps illustrate the principal components learned from the training images.
+\[
+L = A^T A
+\]
 
-### 5. Real-Time Face Recognition
+The eigenvectors of (L) can be mapped back into the image space to obtain eigenfaces. In practice, normalization, eigenvalue ordering, numerical precision and the number of retained components must be handled carefully.
 
-Uses a webcam to detect faces and compare their PCA feature representations with the average feature vectors of known individuals.
+For a projected query vector, a simple baseline classifier can compare Euclidean distances to class centroids. The rejection threshold must be selected on a separate validation set and evaluated on unseen people/images.
 
-### 6. Unknown Face Detection
+## Intended technology
 
-Compares the nearest recognition distance with a configured threshold to classify faces as known or unknown.
+- Python
+- OpenCV for image capture and preprocessing
+- NumPy for matrix operations
+- Matplotlib for eigenface visualization
+- PCA/eigenface feature representation
+- Euclidean-distance nearest-centroid baseline
 
-### 7. Prediction Stabilization
+These technologies describe the intended implementation. The actual source files and dependency versions need to be published before the setup can be reproduced.
 
-Uses recent predictions across multiple frames to reduce rapid changes in displayed identity labels.
+## What must be published
 
-## Technology Stack
-
-- **Python** — Main programming language
-- **OpenCV** — Face detection, webcam access, and image processing
-- **NumPy** — Numerical computation and linear algebra
-- **Matplotlib** — Eigenface visualization
-- **Principal Component Analysis (PCA)** — Dimensionality reduction and facial feature representation
-- **Haar Cascade Classifier** — Face detection
-
-## Project Structure
+The current repository does not expose the following code files at the root. When ready, publish the actual files and adjust this list to match the implementation:
 
 ```text
 EigenVision/
@@ -66,169 +76,41 @@ EigenVision/
 ├── pca_module.py
 ├── recognition.py
 ├── visualization.py
-└── faces/
-    ├── Person_1/
-    └── Person_2/
+├── tests/
+├── requirements.txt
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
-### File Descriptions
+The top-level archive is currently named `gridpulse_final.zip`. Check its contents and replace it with the correct EigenVision source archive (or, preferably, commit the source directories directly). Do not assume that the archive contains EigenVision until it has been verified.
 
-| File               | Purpose                                                        |
-| ------------------ | -------------------------------------------------------------- |
-| `main.py`          | Provides the main menu and connects all project modules.       |
-| `capture_faces.py` | Captures and saves facial images from the webcam.              |
-| `preprocessing.py` | Normalizes and converts images into numerical feature vectors. |
-| `pca_module.py`    | Loads training data and builds the PCA recognition model.      |
-| `recognition.py`   | Performs live face detection and recognition.                  |
-| `visualization.py` | Displays the eigenfaces generated by PCA.                      |
-| `faces/`           | Stores facial images organized into person-specific folders.   |
+## Reproducibility checklist
 
-## Installation and Setup
+Before calling the project complete, add:
 
-### Prerequisites
+- Exact Python and dependency versions.
+- A setup command that works from a fresh clone.
+- A small consented sample dataset or a documented data-collection process.
+- A clear train/validation/test split, grouped by person where appropriate.
+- Unit tests for preprocessing, PCA dimensions, projection and prediction.
+- A confusion matrix, accuracy, precision, recall and false-accept/false-reject analysis.
+- A documented threshold-selection method.
+- Screenshots of the mean face and eigenfaces.
+- A comparison with a baseline such as raw-pixel nearest neighbor or another classical method.
 
-Install Python and ensure your webcam is accessible.
+Do not report accuracy using training data as though it were unseen test performance.
 
-The project is designed to work with Python and OpenCV 4.x.
+## Limitations and responsible use
 
-### Step 1: Clone the Repository
+PCA/eigenfaces are useful for teaching dimensionality reduction, but they are sensitive to lighting, pose, expression, image alignment and capture conditions. This is not a modern deep face-embedding system.
 
-```bash
-git clone this repo
-```
+Face images are personal data. Collect them only with informed consent, store them securely, provide a deletion path and avoid uploading them to public repositories. This educational project should not be used as the sole basis for identity verification, surveillance or high-impact decisions.
 
-Replace `<your-repository-url>` with your actual GitHub repository URL.
+## Current next step
 
-### Step 2: Create a Virtual Environment
+Publish and verify the actual EigenVision source code. Then run the project from a clean environment and replace any aspirational statements in this README with evidence from the implementation and its tests.
 
-```bash
-python -m venv .venv
-```
+## License
 
-Activate it on Windows:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-On Linux or macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-### Step 3: Install Dependencies
-
-```bash
-python -m pip install numpy matplotlib opencv-python
-```
-
-If your environment has an incompatible OpenCV installation, use a compatible OpenCV 4.x release.
-
-### Step 4: Run EigenVision
-
-```bash
-python main.py
-```
-
-## How to Use
-
-After starting the program, select an option from the interactive menu.
-
-1. **Capture faces:** Enter a person's name and capture facial images using the webcam. Repeat this for each person you want to include.
-2. **Train PCA model:** Load the captured images and train the recognition model. At least two different people with usable face images are required.
-3. **Show eigenfaces:** Visualize the principal facial components extracted from the training dataset.
-4. **Start face recognition:** Open the webcam and identify faces against the trained dataset.
-5. **Exit:** Close the application.
-
-Press `Q` in the webcam window to stop face capture or recognition.
-
-For meaningful results, capture images under varied facial angles and lighting conditions.
-
-## How It Works
-
-### Step 1: Image Collection
-
-Facial images are collected from the webcam and stored in separate folders for each individual.
-
-### Step 2: Preprocessing
-
-Each image is converted into a grayscale image of 100 × 100 pixels and transformed into a normalized vector containing 10,000 pixel values.
-
-### Step 3: Mean Face Calculation
-
-The average of all training face vectors is calculated to obtain the mean face.
-
-### Step 4: Data Centering
-
-The mean face is subtracted from each training vector to center the dataset around its mean.
-
-### Step 5: Covariance Matrix
-
-Instead of constructing a 10,000 × 10,000 covariance matrix, the implementation calculates a covariance matrix in sample space. This reduces the matrix size when the number of training images is smaller than the number of pixels.
-
-### Step 6: Eigenvalues and Eigenvectors
-
-The covariance matrix is decomposed to obtain eigenvalues and eigenvectors. The components are sorted by descending eigenvalue, and numerical zero or negative eigenvalues are discarded.
-
-### Step 7: Eigenface Generation
-
-The selected eigenvectors are transformed into eigenfaces, which form a lower-dimensional representation of the training images.
-
-The model retains up to 25 principal components, subject to the number of available valid components and training samples.
-
-### Step 8: Feature Extraction
-
-Each training image is projected into PCA space to obtain a compact feature vector. The average feature vector for each person is calculated to form a class centroid.
-
-### Step 9: Recognition
-
-A newly detected face is preprocessed and projected into the same PCA space. Its feature vector is compared with each person's centroid using Euclidean distance.
-
-The closest centroid determines the predicted identity. A distance threshold determines whether the face is labeled as known or unknown.
-
-## Mathematical Concepts Used
-
-- Mean and variance
-- Data centering
-- Covariance matrices
-- Eigenvalues and eigenvectors
-- Principal Component Analysis
-- Dimensionality reduction
-- Vector normalization
-- Euclidean distance
-- Statistical classification
-
-These concepts demonstrate how mathematical operations can be applied to image data for facial representation and recognition.
-
-## Limitations
-
-- Recognition accuracy depends on the quality and diversity of the captured images.
-- Lighting, head orientation, facial expressions, and camera quality may affect results.
-- The model uses PCA-based feature representations and nearest-centroid classification rather than a modern deep-learning face recognition model.
-- The unknown-face threshold is estimated from training distances and is not a substitute for evaluation on independent test data.
-- Performance has not been established for all users, environments, or demographic groups.
-
-## Future Enhancements
-
-- Evaluate recognition accuracy using separate training and testing datasets.
-- Improve unknown-face threshold calibration.
-- Add a graphical user interface.
-- Support persistent model saving and loading.
-- Compare PCA with Linear Discriminant Analysis and deep-learning approaches.
-- Add performance metrics such as precision, recall, and a confusion matrix.
-- Improve robustness to lighting, pose, and image quality variations.
-
-## Intended Use
-
-EigenVision is intended for academic learning, mathematical experimentation, and computer vision demonstrations. Facial images should be collected with informed consent and handled responsibly.
-
-The project is an educational prototype and should not be used as the sole basis for security, identity verification, or other high-impact decisions.
-
-## Conclusion
-
-EigenVision demonstrates how PCA can reduce the dimensionality of facial images and represent them using eigenfaces. By combining mathematical analysis, image preprocessing, webcam-based detection, and nearest-centroid classification, the project connects theoretical concepts from linear algebra and statistics with a practical computer vision application.
-
-## Author
-
-Developed as an academic project exploring PCA, eigenfaces, and face recognition.
+No repository-level license is currently present. Add an explicit license before allowing others to reuse or redistribute the code.
